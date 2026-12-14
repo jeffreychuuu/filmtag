@@ -9,7 +9,7 @@
       "shutter": null,
       "format": "135",
       "lenses": [
-        { "name": "Leica Summarit-M 35mm F/2.5", "focal": "35", "aperture": "2.5" },
+        { "name": "Leica Summarit-M 35mm f/2.5 11643", "focal": "35", "aperture": "2.5" },
         { "name": "Leica Elmarit-M 28mm F/2.8", "focal": "28", "aperture": "2.8" }
       ]
     },
@@ -65,7 +65,7 @@
       "shutter": null,
       "format": "120",
       "lenses": [
-        { "name": "Carl Zeiss Planar 80mm F/2.8", "focal": "80", "aperture": "2.8" }
+        { "name": "Carl Zeiss Planar 80mm f/2.8 C T*", "focal": "80", "aperture": "2.8" }
       ]
     }
   ],
