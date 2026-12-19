@@ -7,7 +7,7 @@ var filmSel, filmCust, labSel, labCust, ppSel, ppCust, scanSel, scanCust, proces
 // Film rendering order: negative → cine → slide → b&w
 var FILM_CATEGORY_ORDER = ['negative', 'cine', 'slide', 'bw'];
 // Camera rendering order by film format
-var CAMERA_FORMAT_ORDER = ['135', '120'];
+var CAMERA_FORMAT_ORDER = ['135', '120', 'both'];
 var DEFAULT_ITEMS = {};
 var HIDDEN_KEY = 'filmtag-hidden-defaults';
 var LENS_HIDDEN_KEY = 'filmtag-hidden-lenses';
@@ -224,7 +224,7 @@ function findCameraByModel(modelName) {
 // A film is shown when it has no format info, is "both", or matches the camera format
 export function filmMatchesFormat(filmFormat, cameraFormat) {
   if (!filmFormat || !cameraFormat) return true;
-  if (filmFormat === 'both') return true;
+  if (filmFormat === 'both' || cameraFormat === 'both') return true;
   return filmFormat === cameraFormat;
 }
 

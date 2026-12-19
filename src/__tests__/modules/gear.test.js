@@ -178,6 +178,8 @@ describe('film format filtering', function() {
   it('matches both and treats missing format as universal', function() {
     expect(filmMatchesFormat('both', '135')).toBe(true);
     expect(filmMatchesFormat('both', '120')).toBe(true);
+    expect(filmMatchesFormat('135', 'both')).toBe(true);
+    expect(filmMatchesFormat('120', 'both')).toBe(true);
     expect(filmMatchesFormat('135', '135')).toBe(true);
     expect(filmMatchesFormat('135', '120')).toBe(false);
     expect(filmMatchesFormat('120', '135')).toBe(false);
