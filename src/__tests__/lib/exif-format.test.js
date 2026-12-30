@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { fmtSoftware, parseSoftware, fmtInstructions, parseInstructions, fmtCopyright, parseCopyright, fmtImageDescription, parseImageDescription, fmtUserComment, parseUserComment, fmtGpsMarker, GPS_MARKER_RE, tryFixUtf8 } from '../../lib/exif-format.js';
+import { fmtSoftware, parseSoftware, fmtInstructions, parseInstructions, fmtCopyright, parseCopyright, fmtImageDescription, parseImageDescription, fmtUserComment, parseUserComment, tryFixUtf8 } from '../../lib/exif-format.js';
 
 describe('fmtSoftware / parseSoftware', () => {
   it('formats software with suffix', () => {
@@ -101,17 +101,6 @@ describe('fmtImageDescription / parseImageDescription', () => {
     expect(result.scanner).toBe('Noritsu HS-1800');
   });
 
-  it('appends GPS marker when GPS is set', () => {
-    var withGps = { ...params, gps: { lat: 67.8041, lng: 24.8082 } };
-    var result = fmtImageDescription(withGps, false);
-    expect(result.endsWith(' | GPS: 67.804100, 24.808200')).toBe(true);
-    expect(parseImageDescription(result).scanner).toBe('Noritsu HS-1800');
-  });
-
-  it('omits GPS marker when GPS is not set', () => {
-    expect(fmtImageDescription(params, false)).not.toContain('GPS:');
-  });
-
   it('returns empty object for null input', () => {
     expect(parseImageDescription(null)).toEqual({});
   });
@@ -157,42 +146,8 @@ describe('fmtUserComment / parseUserComment', () => {
     expect(result.scanner).toBe('Noritsu HS-1800');
   });
 
-  it('appends GPS marker when GPS is set', () => {
-    var withGps = { ...params, gps: { lat: -33.8688, lng: 151.2093 } };
-    var result = fmtUserComment(withGps);
-    expect(result).toContain(' | GPS: -33.868800, 151.209300');
-    expect(parseUserComment(result).scanner).toBe('Noritsu HS-1800');
-  });
-
-  it('omits GPS marker when GPS is not set', () => {
-    expect(parseUserComment(fmtUserComment(params)).scanner).toBe('Noritsu HS-1800');
-    expect(fmtUserComment(params)).not.toContain('GPS:');
-  });
-
   it('returns empty object for null input', () => {
     expect(parseUserComment(null)).toEqual({});
-  });
-});
-
-describe('fmtGpsMarker', () => {
-  it('formats signed decimal degrees to 6 dp', () => {
-    expect(fmtGpsMarker({ lat: 67.8041, lng: 24.8082 })).toBe(' | GPS: 67.804100, 24.808200');
-    expect(fmtGpsMarker({ lat: -33.8688, lng: -73.967 })).toBe(' | GPS: -33.868800, -73.967000');
-  });
-
-  it('returns empty string when GPS is missing or invalid', () => {
-    expect(fmtGpsMarker(null)).toBe('');
-    expect(fmtGpsMarker({})).toBe('');
-    expect(fmtGpsMarker({ lat: 22.3 })).toBe('');
-    expect(fmtGpsMarker({ lat: NaN, lng: 114 })).toBe('');
-  });
-
-  it('marker matches the ingest regex', () => {
-    var m = fmtGpsMarker({ lat: -33.8688, lng: 151.2093 }).match(GPS_MARKER_RE);
-    expect(m[1]).toBe('-33.868800');
-    expect(m[2]).toBe('151.209300');
-    expect(parseFloat(m[1])).toBeCloseTo(-33.8688, 6);
-    expect(parseFloat(m[2])).toBeCloseTo(151.2093, 6);
   });
 });
 

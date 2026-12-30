@@ -133,21 +133,6 @@ describe('injectXmp', function() {
     expect(result.charCodeAt(0)).toBe(0xFF);
     expect(result.charCodeAt(1)).toBe(0xD8);
   });
-
-  it('includes GPS marker in XMP description when GPS is set', function() {
-    var jpeg = '\xFF\xD8\xFF\xE0\x00\x10JFIF\x00\x01\x01\x00\x00\x01\x00\x01\x00\x00';
-    var params = { film: { name: 'Portra', iso: '400' }, pushpull: '0', artist: 'Test', dateTime: '2026:06:14 14:30:00', publicDesc: true, camera: { model: 'MP', shutter: null }, lens: { name: '50mm', focal: '50', aperture: '1.4' }, gps: { lat: 67.8041, lng: 24.8082 } };
-    var result = injectXmp(jpeg, params, 'Lab', 'Standard', 'Scanner');
-    expect(result).toContain('FilmTag by Jeffrey Chu | Photo by Test');
-    expect(result).toContain(' | GPS: 67.804100, 24.808200</dc:description>');
-  });
-
-  it('omits GPS marker in XMP description when GPS is not set', function() {
-    var jpeg = '\xFF\xD8\xFF\xE0\x00\x10JFIF\x00\x01\x01\x00\x00\x01\x00\x01\x00\x00';
-    var params = { film: { name: 'Portra', iso: '400' }, pushpull: '0', artist: 'Test', dateTime: '2026:06:14 14:30:00', publicDesc: false, camera: { model: 'MP', shutter: null }, lens: { name: '50mm', focal: '50', aperture: '1.4' } };
-    var result = injectXmp(jpeg, params, 'Lab', 'Standard', 'Scanner');
-    expect(result).not.toContain('GPS:');
-  });
 });
 
 describe('esc', () => {
