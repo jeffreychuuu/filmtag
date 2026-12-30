@@ -1,4 +1,5 @@
 import piexif from 'piexifjs';
+import { fmtGpsMarker } from './exif-format.js';
 
 // Convert decimal degrees to EXIF GPS DMS format
 export function toDms(coord) {
@@ -43,6 +44,9 @@ export function escXml(s) {
 
 // Insert or replace XMP metadata segment (Label, Creator, Credit, DateCreated, Description) in JPEG binary
 export function injectXmp(jpegStr, params, lab, process, scanner) {
+  var gpsMarker = fmtGpsMarker(params.gps);
+  var descPrefix = params.publicDesc ? 'FilmTag by Jeffrey Chu | ' : '';
+  var desc = descPrefix + 'Photo by ' + params.artist + ' | Camera: ' + params.camera.model + ' (' + params.lens.name + ') | Film: ' + params.film.name + ' (ISO ' + params.film.iso + ')' + (params.camera.shutter ? ' | Shutter: ' + params.camera.shutter : '') + ' | Lab: ' + lab + ' | Process: ' + process + ' (' + params.pushpull + ') | Scanner: ' + scanner + gpsMarker;
   var xmpXML = '<?xpacket begin="" id="W5M0MpCehiHzreSzNTczkc9d"?>' +
     '<x:xmpmeta xmlns:x="adobe:ns:meta/">' +
     '<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">' +
@@ -56,7 +60,7 @@ export function injectXmp(jpegStr, params, lab, process, scanner) {
     '<photoshop:Credit>' + escXml('Processed by ' + lab + ' (' + process + ') | Scanned via ' + scanner) + '</photoshop:Credit>' +
     '<xmp:DateCreated>' + escXml(params.dateTime) + '</xmp:DateCreated>' +
     '<dc:creator>' + escXml(params.artist) + '</dc:creator>' +
-    (params.publicDesc ? '<dc:description>' + escXml('FilmTag by Jeffrey Chu | Photo by ' + params.artist + ' | Camera: ' + params.camera.model + ' (' + params.lens.name + ') | Film: ' + params.film.name + ' (ISO ' + params.film.iso + ')' + (params.camera.shutter ? ' | Shutter: ' + params.camera.shutter : '') + ' | Lab: ' + lab + ' | Process: ' + process + ' (' + params.pushpull + ') | Scanner: ' + scanner) + '</dc:description>' : '<dc:description>' + escXml('Photo by ' + params.artist + ' | Camera: ' + params.camera.model + ' (' + params.lens.name + ') | Film: ' + params.film.name + ' (ISO ' + params.film.iso + ')' + (params.camera.shutter ? ' | Shutter: ' + params.camera.shutter : '') + ' | Lab: ' + lab + ' | Process: ' + process + ' (' + params.pushpull + ') | Scanner: ' + scanner) + '</dc:description>') +
+    '<dc:description>' + escXml(desc) + '</dc:description>' +
     '</rdf:Description>' +
     '</rdf:RDF>' +
     '</x:xmpmeta>' +

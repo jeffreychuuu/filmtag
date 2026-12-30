@@ -39,6 +39,18 @@ export function parseCopyright(str) {
   };
 }
 
+// ---- GPS marker ----
+// Redundant machine-readable location for services that strip EXIF GPS tags.
+// Format: " | GPS: <lat>, <lon>" (signed decimal degrees, 6 dp)
+export var GPS_MARKER_RE = /GPS:\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/i;
+
+export function fmtGpsMarker(gps) {
+  if (!gps || gps.lat == null || gps.lng == null) return '';
+  var lat = Number(gps.lat), lng = Number(gps.lng);
+  if (!isFinite(lat) || !isFinite(lng)) return '';
+  return ' | GPS: ' + lat.toFixed(6) + ', ' + lng.toFixed(6);
+}
+
 // ---- ImageDescription (all fields) ----
 
 export function fmtImageDescription(p, publicDesc) {
@@ -51,7 +63,7 @@ export function fmtImageDescription(p, publicDesc) {
   parts.push('Lab: ' + p.lab);
   parts.push('Process: ' + p.process + ' (' + p.pushpull + ')');
   parts.push('Scanner: ' + p.scanner);
-  return parts.join(' | ');
+  return parts.join(' | ') + fmtGpsMarker(p.gps);
 }
 
 var DESC_RE = {
@@ -88,6 +100,7 @@ export function fmtUserComment(p) {
   s += ' | Lab: ' + p.lab + ' | Process: ' + p.process + ' | Exposure: ' + p.pushpull;
   if (p.camera.shutter) s += ' | Shutter: ' + p.camera.shutter;
   s += ' | Scanner: ' + p.scanner;
+  s += fmtGpsMarker(p.gps);
   var encoder = new TextEncoder();
   var utf8 = encoder.encode(s);
   var raw = '';

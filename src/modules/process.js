@@ -65,7 +65,8 @@ function processFileCommon(idx, p, zip, onFileDone) {
   var fd = S.getFileDate(idx);
   var nn = S.newFName(p.film.name, ext, idx);
   var lens = resolveLensForFile(idx, S.lensByFile, p.lens) || { name: '', focal: '', aperture: '' };
-  var pf = Object.assign({}, p, { lens: lens });
+  var gps = S.gpsData[idx];
+  var pf = Object.assign({}, p, { lens: lens, gps: gps || null });
   var reader = new FileReader();
   reader.onload = function (e) {
     var bytes = new Uint8Array(e.target.result);
@@ -142,7 +143,6 @@ function processFileCommon(idx, p, zip, onFileDone) {
           p.process,
           p.scanner,
         );
-        var gps = S.gpsData[idx];
         if (gps) {
           exifObj["GPS"] = exifObj["GPS"] || {};
           exifObj["GPS"][piexif.GPSIFD.GPSLatitude] = toDms(gps.lat);
